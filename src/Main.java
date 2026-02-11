@@ -7,12 +7,13 @@ public class Main {
         int opcion;
 
         do {
-            System.out.println("\n--- MENÚ DE GESTIÓN ---");
-            System.out.println("1. Configurar Juego");
-            System.out.println("2. Configurar Cliente");
-            System.out.println("3. Mostrar Información");
-            System.out.println("4. Salir");
-            System.out.print("Seleccione una opción: ");
+             System.out.println("\n--- MENÚ DE GESTIÓN ---");
+             System.out.println("1. Configurar Juego");
+             System.out.println("2. Configurar Cliente");
+             System.out.println("3. Mostrar Información");
+             System.out.println("4. Alquilar Juego"); // ← Nueva opción
+             System.out.println("5. Salir");
+             System.out.print("Seleccione una opción: ");
 
             opcion = sc.nextInt();
             sc.nextLine(); // Limpiar el buffer tras leer un número
@@ -41,10 +42,24 @@ public class Main {
                     System.out.println("Juego: " + miJuego.getTitulo() + " (" + miJuego.getGenero() + ") - $" + miJuego.getPrecio());
                     System.out.println("Cliente: " + miCliente.getNombre() + " (ID: " + miCliente.getId() + ") - Saldo: $" + miCliente.getSaldo());
                     break;
-
-                case 4:
-                    System.out.println("Saliendo del programa...");
-                    break;
+                 
+                 
+                 case 4:
+                      
+                      if (miJuego.getTitulo() == null || miJuego.getTitulo().isEmpty()) {
+                           System.out.println("Primero debe configurar un juego.");
+                      } else if (miCliente.getNombre() == null || miCliente.getNombre().isEmpty()) {
+                           System.out.println("Primero debe configurar un cliente.");
+                      } else if (miCliente.getSaldo() >= miJuego.getPrecio()) {
+                           System.out.println(miCliente.getNombre() + " alquiló " + miJuego.getTitulo());
+                      } else {
+                           System.out.println("Saldo insuficiente para alquilar " + miJuego.getTitulo());
+                      }
+                      break;
+                 
+                 case 5:
+                      System.out.println("Saliendo del programa...");
+                      break;
 
                 default:
                     System.out.println("Opción no válida.");
