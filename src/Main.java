@@ -1,4 +1,5 @@
 import java.util.Scanner;
+
 public class Main {
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
@@ -51,12 +52,16 @@ public class Main {
             }
         } while (opcion != 4);
 
-        sc.close(); // Cerrar el scanner al finalizar
+        sc.close(); // Cerrar el scanner al
+         
+         //Sistema de alquiler
+         if (miCliente.getSaldo()>miJuego.getPrecio()) {
+              System.out.println(miCliente.getNombre() + " alquiló " + miJuego.getTitulo());
+         } else {
+              System.out.println("Saldo insuficiente.");
+         }
     }
-
-
-
-
+    
 
 
 }
